@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career Readiness Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f4f7fb;
+    color:#1f2937;
+    text-align:center;
+    padding:50px;
+    margin:0;
+}
+
+.container{
+    background:#ffffff;
+    padding:40px;
+    border-radius:14px;
+    width:85%;
+    margin:auto;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+h1{
+    font-size:34px;
+    font-weight:700;
+    color:#6b21a8;
+    margin-bottom:20px;
+}
+
+.top-career{
+    font-size:1.6em;
+    color:#374151;
+    margin-bottom:30px;
+    font-weight:600;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    padding:15px;
+    border:2px solid #e5e7eb;
+}
+
+th{
+    background:#1f2937;
+    color:white;
+    font-weight:600;
+}
+
+tbody tr{
+    background:#ffffff;
+}
+
+tbody tr:nth-child(even){
+    background:#f1f5f9;
+}
+
+tbody tr:hover{
+    background:#e2e8f0;
+}
+
+.matched{
+    color:#16a34a;
+    font-weight:500;
+}
+
+.missing{
+    color:#dc2626;
+    font-weight:500;
+}
+
+.score-container{
+    background:#e5e7eb;
+    border-radius:20px;
+    width:100%;
+    height:24px;
+    overflow:hidden;
+}
+
+.score-bar{
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,#22c55e,#3b82f6);
+    text-align:right;
+    padding-right:8px;
+    line-height:24px;
+    color:white;
+    font-size:13px;
+    font-weight:600;
+    width:0%;
+    transition:width 1s ease-in-out;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Career Readiness Results</h1>
+
+{% if top_career %}
+<div class="top-career">
+Top Recommended Career: {{ top_career.career }} ({{ top_career.score }}%)
+</div>
+{% endif %}
+
+<table>
+
+<thead>
+<tr>
+<th>Career</th>
+<th>Score</th>
+<th>Matched Skills</th>
+<th>Missing Skills</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for row in results %}
+<tr>
+
+<td>{{ row.career }}</td>
+
+<td>
+<div class="score-container">
+<div class="score-bar" data-score="{{ row.score }}">
+{{ row.score }}%
+</div>
+</div>
+</td>
+
+<td class="matched">{{ row.matched_skills }}</td>
+<td class="missing">{{ row.missing_skills }}</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+document.querySelectorAll('.score-bar').forEach(function(bar){
+var score = bar.getAttribute('data-score');
+bar.style.width = score + '%';
+});
+</script>
+
+</body>
+</html>
